@@ -1,0 +1,198 @@
+using LeetCode.Solutions.Arrays;
+
+namespace Solutions.Tests;
+
+public class CanPlaceFlowersTests
+{
+    [Theory]
+    [InlineData(new[] { 1, 0, 0, 0, 1 }, 1, true)]
+    [InlineData(new[] { 1, 0, 0, 0, 1 }, 2, false)]
+    [InlineData(new[] { 0 }, 1, true)]
+    [InlineData(new[] { 1 }, 1, false)]
+    [InlineData(new[] { 1 }, 0, true)]
+    [InlineData(new[] { 0, 0, 0 }, 2, true)]
+    [InlineData(new[] { 0, 0, 1, 0, 0 }, 1, true)]
+    [InlineData(new[] { 1, 0, 1, 0, 1 }, 1, false)]
+    public void ReturnsExpected(int[] bed, int n, bool expected)
+    {
+        Assert.Equal(expected, CanPlaceFlowersSolution.CanPlaceFlowers(bed, n));
+    }
+
+    [Fact]
+    public void DoesNotMutateInput()
+    {
+        int[] bed = { 1, 0, 0, 0, 1 };
+        CanPlaceFlowersSolution.CanPlaceFlowers(bed, 1);
+        Assert.Equal(new[] { 1, 0, 0, 0, 1 }, bed);
+    }
+}
+
+public class KidsWithCandiesTests
+{
+    [Theory]
+    [InlineData(new[] { 2, 3, 5, 1, 3 }, 3, new[] { true, true, true, false, true })]
+    [InlineData(new[] { 4, 2, 1, 1, 2 }, 1, new[] { true, false, false, false, false })]
+    [InlineData(new[] { 12, 1, 12 }, 10, new[] { true, false, true })]
+    [InlineData(new[] { 5 }, 0, new[] { true })]
+    public void ReturnsExpected(int[] candies, int extra, bool[] expected)
+    {
+        Assert.Equal(expected, KidsWithCandiesSolution.KidsWithCandies(candies, extra).ToArray());
+    }
+
+    [Fact]
+    public void EmptyInputReturnsEmptyList()
+    {
+        Assert.Empty(KidsWithCandiesSolution.KidsWithCandies(Array.Empty<int>(), 3));
+    }
+}
+
+public class ThreeSumTests
+{
+    [Theory]
+    [InlineData(new[] { -1, 0, 1, 2, -1, -4 }, new[] { "-1,-1,2", "-1,0,1" })]
+    [InlineData(new[] { 0, 0, 0 }, new[] { "0,0,0" })]
+    [InlineData(new[] { 0, 0, 0, 0 }, new[] { "0,0,0" })]
+    [InlineData(new[] { 0, 1, 1 }, new string[0])]
+    [InlineData(new[] { -2, 0, 0, 2, 2 }, new[] { "-2,0,2" })]
+    [InlineData(new[] { 1, 2 }, new string[0])]
+    [InlineData(new int[0], new string[0])]
+    public void ReturnsExpectedTriples(int[] nums, string[] expected)
+    {
+        var actual = ThreeSumSolution.ThreeSum(nums)
+            .Select(t => string.Join(",", t))
+            .OrderBy(s => s, StringComparer.Ordinal)
+            .ToArray();
+
+        Assert.Equal(expected.OrderBy(s => s, StringComparer.Ordinal).ToArray(), actual);
+    }
+}
+
+public class GroupAnagramsTests
+{
+    public static IEnumerable<object[]> Cases => new[]
+    {
+        new object[] { new[] { "eat", "tea", "tan", "ate", "nat", "bat" }, new[] { "ate,eat,tea", "bat", "nat,tan" } },
+        new object[] { new[] { "" }, new[] { "" } },
+        new object[] { new[] { "a" }, new[] { "a" } },
+        new object[] { new[] { "ab", "ba", "ab" }, new[] { "ab,ab,ba" } },
+        new object[] { new[] { "abc", "def" }, new[] { "abc", "def" } },
+        new object[] { new string[0], new string[0] },
+    };
+
+    private static string[] Normalize(IList<IList<string>> groups) => groups
+        .Select(g => string.Join(",", g.OrderBy(w => w, StringComparer.Ordinal)))
+        .OrderBy(s => s, StringComparer.Ordinal)
+        .ToArray();
+
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void SortedKeyGroupsCorrectly(string[] input, string[] expected)
+    {
+        Assert.Equal(expected, Normalize(GroupAnagramsSolution.GroupAnagramsSorted(input)));
+    }
+
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void CountKeyGroupsCorrectly(string[] input, string[] expected)
+    {
+        Assert.Equal(expected, Normalize(GroupAnagramsSolution.GroupAnagramsCounted(input)));
+    }
+}
+
+public class ContainsDuplicateTests
+{
+    public static IEnumerable<object[]> Cases => new[]
+    {
+        new object[] { new[] { 1, 2, 3, 1 }, true },
+        new object[] { new[] { 1, 2, 3, 4 }, false },
+        new object[] { new[] { 1, 1, 1, 3, 3, 4, 3, 2, 4, 2 }, true },
+        new object[] { new[] { 1 }, false },
+        new object[] { new int[0], false },
+        new object[] { new[] { -1, -1 }, true },
+        new object[] { new[] { 5, 1, 2, 3, 5 }, true },
+    };
+
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void HashSetVersion(int[] nums, bool expected)
+    {
+        Assert.Equal(expected, ContainsDuplicateSolution.ContainsDuplicate(nums));
+    }
+
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void SortedVersion(int[] nums, bool expected)
+    {
+        Assert.Equal(expected, ContainsDuplicateSolution.ContainsDuplicateSorted(nums));
+    }
+
+    [Fact]
+    public void SortedVersionDoesNotMutateInput()
+    {
+        int[] nums = { 3, 1, 2, 1 };
+        ContainsDuplicateSolution.ContainsDuplicateSorted(nums);
+        Assert.Equal(new[] { 3, 1, 2, 1 }, nums);
+    }
+}
+
+public class ContainsNearbyDuplicateTests
+{
+    public static IEnumerable<object[]> Cases => new[]
+    {
+        new object[] { new[] { 1, 2, 3, 1 }, 3, true },
+        new object[] { new[] { 1, 0, 1, 1 }, 1, true },
+        new object[] { new[] { 1, 2, 3, 1, 2, 3 }, 2, false },
+        new object[] { new[] { 1 }, 5, false },
+        new object[] { new[] { 1, 1 }, 0, false },
+        new object[] { new[] { 99, 99 }, 2, true },
+        new object[] { new int[0], 3, false },
+        new object[] { new[] { -1, -1 }, 1, true },
+    };
+
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void DictionaryVersion(int[] nums, int k, bool expected)
+    {
+        Assert.Equal(expected, ContainsNearbyDuplicateSolution.ContainsNearbyDuplicate(nums, k));
+    }
+
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void WindowVersion(int[] nums, int k, bool expected)
+    {
+        Assert.Equal(expected, ContainsNearbyDuplicateSolution.ContainsNearbyDuplicateWindow(nums, k));
+    }
+}
+
+public class BulbSwitcherTests
+{
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(1, 1)]
+    [InlineData(2, 1)]
+    [InlineData(3, 1)]
+    [InlineData(4, 2)]
+    [InlineData(8, 2)]
+    [InlineData(9, 3)]
+    [InlineData(99999999, 9999)]
+    [InlineData(1000000000, 31622)]
+    public void ReturnsExpected(int n, int expected)
+    {
+        Assert.Equal(expected, BulbSwitcherSolution.BulbSwitch(n));
+    }
+
+    [Fact]
+    public void MatchesBruteForceForSmallInputs()
+    {
+        for (int n = 0; n <= 200; n++)
+        {
+            Assert.Equal(BulbSwitcherSolution.BulbSwitchBruteForce(n), BulbSwitcherSolution.BulbSwitch(n));
+        }
+    }
+
+    [Fact]
+    public void NegativeInputThrows()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => BulbSwitcherSolution.BulbSwitch(-1));
+    }
+}
