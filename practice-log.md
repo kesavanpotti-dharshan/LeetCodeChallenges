@@ -10,6 +10,7 @@ Status: [ ] to do, [x] solved with tests, [r] redo.
 - [x] 1768 Merge Strings Alternately (Two Pointers)
 
 ## Arrays and hashing
+- [ ] 560 Subarray Sum Equals K (prefix sum + hash map)
 - [x] 319 Bulb Switcher (math: odd divisor count = perfect squares; redo from memory)
 - [x] 15 3Sum (needed hints on first try, redo from memory)
 - [x] 49 Group Anagrams (sorted key and count key; redo from memory)
@@ -52,4 +53,4 @@ Status: [ ] to do, [x] solved with tests, [r] redo.
 - [x] Thread-safe generic LRU cache + TTL (redo from memory, explain lock vs RW lock)
 - [x] 460 LFU Cache (redo from memory: freq buckets + minFreq)
 - [ ] Rate limiter (token bucket)
-- [ ] Per-key ordered executor with bounded concurrency
+- [x] Per-key ordered executor: chaining, global semaphore, retries, backpressure (redo from memory Dec 28, timed 45 min)
