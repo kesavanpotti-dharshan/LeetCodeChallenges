@@ -31,9 +31,11 @@ Status: [ ] to do, [x] solved with tests, [r] redo.
 - [ ] 236 Lowest Common Ancestor of a Binary Tree
 
 ## Graphs
-- [ ] 200 Number of Islands
-- [ ] 207 Course Schedule
-- [ ] 695 Max Area of Island
+- [ ] 200 Number of Islands (redo from memory, DFS and BFS)
+- [ ] 207 Course Schedule (Kahn)
+- [ ] 210 Course Schedule II
+- [ ] 1462 Course Schedule IV (reachability, edge a -> b)
+- [ ] 695 Max Area of Island (Sink returns the count)
 
 ## Heaps and intervals
 - [ ] 56 Merge Intervals
