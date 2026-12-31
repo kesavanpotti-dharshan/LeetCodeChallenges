@@ -80,6 +80,17 @@ public class PowXNTests
     }
 
     [Fact]
+    public void MyPow_LeetCodeRoundingCase_StaysWithinTolerance()
+    {
+        // Failed on LeetCode when x was inverted before the squaring ladder (error 2.5e-5, limit 1e-5).
+        const double x = -0.9999999968539456;
+        const int n = -1669585506;
+        const double expected = 191.0636968744869;       // high-precision value
+        Assert.InRange(PowXNSolution.MyPow(x, n), expected - 1e-5, expected + 1e-5);
+        Assert.InRange(PowXNSolution.MyPowIterative(x, n), expected - 1e-5, expected + 1e-5);
+    }
+
+    [Fact]
     public void MyPow_LargeResult_OverflowsToInfinity() =>
         Assert.True(double.IsPositiveInfinity(PowXNSolution.MyPow(10.0, 400)));
 }
