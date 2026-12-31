@@ -196,3 +196,55 @@ public class BulbSwitcherTests
         Assert.Throws<ArgumentOutOfRangeException>(() => BulbSwitcherSolution.BulbSwitch(-1));
     }
 }
+
+public class MergeIntervalsTests
+{
+    private static int[][] I(params int[][] intervals) => intervals;
+
+    [Fact]
+    public void MergesOverlapping_LeavesSeparate()
+    {
+        var result = MergeIntervalsSolution.Merge(I([1, 3], [2, 6], [8, 10], [15, 18]));
+        Assert.Equal(I([1, 6], [8, 10], [15, 18]), result);
+    }
+
+    [Fact]
+    public void TouchingIntervalsMerge()
+    {
+        Assert.Equal(I([1, 5]), MergeIntervalsSolution.Merge(I([1, 4], [4, 5])));
+    }
+
+    [Fact]
+    public void UnsortedInputIsSortedFirst()
+    {
+        Assert.Equal(I([1, 7]), MergeIntervalsSolution.Merge(I([4, 7], [1, 4])));
+    }
+
+    [Fact]
+    public void ContainedIntervalKeepsLargerEnd()
+    {
+        Assert.Equal(I([1, 10]), MergeIntervalsSolution.Merge(I([1, 10], [2, 3])));
+    }
+
+    [Fact]
+    public void TraceFromPractice()
+    {
+        var result = MergeIntervalsSolution.Merge(I([8, 10], [1, 3], [2, 6], [12, 15], [4, 5]));
+        Assert.Equal(I([1, 6], [8, 10], [12, 15]), result);
+    }
+
+    [Fact]
+    public void SingleAndEmpty()
+    {
+        Assert.Equal(I([5, 6]), MergeIntervalsSolution.Merge(I([5, 6])));
+        Assert.Empty(MergeIntervalsSolution.Merge([]));
+    }
+
+    [Fact]
+    public void DoesNotModifyInput()
+    {
+        var input = I([8, 10], [1, 3], [2, 6]);
+        MergeIntervalsSolution.Merge(input);
+        Assert.Equal(I([8, 10], [1, 3], [2, 6]), input);
+    }
+}

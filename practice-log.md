@@ -42,7 +42,7 @@ When you redo an item cleanly, change [x] to [r]. Anything left as [x] is a revi
 - [x] 695 Max Area of Island (sink returns the count) - covered Dec 28
 
 ## Heaps and intervals
-- [ ] 56 Merge Intervals
+- [x] 56 Merge Intervals (sort by start, hold current, end = max, add last current after loop) - covered Dec 31
 - [ ] 253 Meeting Rooms II
 - [ ] 215 Kth Largest Element in an Array
 - [ ] 239 Sliding Window Maximum (not started)
