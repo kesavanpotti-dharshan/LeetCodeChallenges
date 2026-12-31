@@ -24,6 +24,8 @@ When you redo an item cleanly, change [x] to [r]. Anything left as [x] is a revi
 
 ## Binary search
 - [x] 33 Search in Rotated Sorted Array (one half is always sorted) - covered Dec 30
+- [x] 1539 Kth Missing Positive Number (missing = arr[i]-(i+1), answer lo + k) - covered Dec 30
+- [x] 50 Pow(x, n) (halve the power, long for int.MinValue) - covered Dec 30
 - [ ] 1011 Capacity To Ship Packages Within D Days
 - [ ] 875 Koko Eating Bananas
 
