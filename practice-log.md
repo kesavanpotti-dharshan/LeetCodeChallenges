@@ -11,7 +11,7 @@ When you redo an item cleanly, change [x] to [r]. Anything left as [x] is a revi
 - [x] 1768 Merge Strings Alternately (Two Pointers)
 
 ## Arrays and hashing
-- [ ] 560 Subarray Sum Equals K (prefix sum + hash map)
+- [x] 560 Subarray Sum Equals K (prefix sum + hash map, seed {0:1}) - covered Dec 30
 - [x] 319 Bulb Switcher (math: odd divisor count = perfect squares; redo from memory)
 - [x] 15 3Sum (needed hints on first try, redo from memory)
 - [x] 49 Group Anagrams (sorted key and count key; redo from memory)
@@ -23,6 +23,7 @@ When you redo an item cleanly, change [x] to [r]. Anything left as [x] is a revi
 - [x] 76 Minimum Window Substring (need/window counts; redo from memory)
 
 ## Binary search
+- [x] 33 Search in Rotated Sorted Array (one half is always sorted) - covered Dec 30
 - [ ] 1011 Capacity To Ship Packages Within D Days
 - [ ] 875 Koko Eating Bananas
 
