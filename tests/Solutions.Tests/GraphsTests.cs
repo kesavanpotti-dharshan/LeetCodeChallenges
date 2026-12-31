@@ -49,7 +49,7 @@ public class IslandsTests
 
     [Fact]
     public void MaxArea_PicksLargerIsland() =>
-        Assert.Equal(4, IslandsSolution.MaxAreaOfIsland(IntGrid("110", "011", "001")));
+        Assert.Equal(3, IslandsSolution.MaxAreaOfIsland(IntGrid("1100", "0000", "0111")));
 }
 
 public class CourseScheduleTests

@@ -235,7 +235,7 @@ public class KeyedExecutorTests
         await executor.DisposeAsync();
 
         Assert.True(task.IsCompletedSuccessfully);
-        Assert.Equal(5, task.Result);
+        Assert.Equal(5, await task);
     }
 
     // 12. Submitting after dispose is rejected.
