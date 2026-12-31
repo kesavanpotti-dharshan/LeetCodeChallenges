@@ -248,3 +248,28 @@ public class MergeIntervalsTests
         Assert.Equal(I([8, 10], [1, 3], [2, 6]), input);
     }
 }
+
+public class KthLargestTests
+{
+    [Theory]
+    [InlineData(new[] { 3, 2, 1, 5, 6, 4 }, 2, 5)]
+    [InlineData(new[] { 3, 2, 3, 1, 2, 4, 5, 5, 6 }, 4, 4)]
+    [InlineData(new[] { 1 }, 1, 1)]
+    [InlineData(new[] { 7, 7, 7 }, 2, 7)]
+    [InlineData(new[] { -1, -5, -3 }, 1, -1)]
+    [InlineData(new[] { -1, -5, -3 }, 3, -5)]
+    [InlineData(new[] { 3, 2, 1, 5, 6, 4 }, 3, 4)]
+    public void HeapAndSortingAgree(int[] nums, int k, int expected)
+    {
+        Assert.Equal(expected, KthLargestSolution.FindKthLargest(nums, k));
+        Assert.Equal(expected, KthLargestSolution.FindKthLargestBySorting(nums, k));
+    }
+
+    [Fact]
+    public void DoesNotModifyInput()
+    {
+        var nums = new[] { 3, 2, 1, 5, 6, 4 };
+        KthLargestSolution.FindKthLargestBySorting(nums, 2);
+        Assert.Equal(new[] { 3, 2, 1, 5, 6, 4 }, nums);
+    }
+}

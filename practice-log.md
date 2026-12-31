@@ -44,7 +44,7 @@ When you redo an item cleanly, change [x] to [r]. Anything left as [x] is a revi
 ## Heaps and intervals
 - [x] 56 Merge Intervals (sort by start, hold current, end = max, add last current after loop) - covered Dec 31
 - [ ] 253 Meeting Rooms II
-- [ ] 215 Kth Largest Element in an Array
+- [x] 215 Kth Largest Element in an Array (min-heap of size k, top is the answer; sort alternative) - covered Dec 31
 - [ ] 239 Sliding Window Maximum (not started)
 - [ ] 23 Merge k Sorted Lists (not started)
 - [ ] 218 The Skyline Problem
