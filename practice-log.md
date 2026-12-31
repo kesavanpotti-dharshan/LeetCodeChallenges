@@ -41,10 +41,13 @@ Status: [ ] to do, [x] solved with tests, [r] redo.
 - [ ] 56 Merge Intervals
 - [ ] 253 Meeting Rooms II
 - [ ] 215 Kth Largest Element in an Array
+- [ ] 239 Sliding Window Maximum (not started)
+- [ ] 23 Merge k Sorted Lists (not started)
 - [ ] 218 The Skyline Problem
 
 ## Backtracking and strings
-- [ ] 78 Subsets
+- [ ] 78 Subsets (take/skip + undo, save a copy)
+- [ ] 90 Subsets II (sort, skip copies after skipping a value)
 - [ ] 46 Permutations
 - [ ] 79 Word Search
 - [ ] 273 Integer to English Words
@@ -54,5 +57,8 @@ Status: [ ] to do, [x] solved with tests, [r] redo.
 - [x] 146 LRU Cache, basic version (redo from memory)
 - [x] Thread-safe generic LRU cache + TTL (redo from memory, explain lock vs RW lock)
 - [x] 460 LFU Cache (redo from memory: freq buckets + minFreq)
-- [ ] Rate limiter (token bucket)
+- [ ] Sliding window rate limiter per user (redo from memory; explain fixed vs sliding vs token bucket)
+- [ ] Rate limiter (token bucket) variant
+- [ ] 359 Logger Rate Limiter (next-allowed time per message)
+- [ ] 362 Design Hit Counter (queue, then 300-bucket circular array)
 - [x] Per-key ordered executor: chaining, global semaphore, retries, backpressure (redo from memory Dec 28, timed 45 min)
