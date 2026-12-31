@@ -1,7 +1,8 @@
 # Practice log
 
 Interview: Jan 14, 2027 (2 coding rounds, 1 system design, no AI tools allowed).
-Status: [ ] to do, [x] solved with tests, [r] redo.
+Status: [ ] not covered yet, [x] covered with Claude and in the repo with tests (still to revise), [r] redone from memory with notes closed.
+When you redo an item cleanly, change [x] to [r]. Anything left as [x] is a revision candidate. Dates show when it was covered.
 
 ## Done (Easy)
 - [x] 605 Can Place Flowers (Array, Greedy)
@@ -26,16 +27,16 @@ Status: [ ] to do, [x] solved with tests, [r] redo.
 - [ ] 875 Koko Eating Bananas
 
 ## Trees and BFS/DFS
-- [ ] 103 Binary Tree Zigzag Level Order Traversal
+- [x] 103 Binary Tree Zigzag Level Order Traversal (BFS, place by index) - covered Dec 28
 - [ ] 124 Binary Tree Maximum Path Sum
 - [ ] 236 Lowest Common Ancestor of a Binary Tree
 
 ## Graphs
-- [ ] 200 Number of Islands (redo from memory, DFS and BFS)
-- [ ] 207 Course Schedule (Kahn)
-- [ ] 210 Course Schedule II
-- [ ] 1462 Course Schedule IV (reachability, edge a -> b)
-- [ ] 695 Max Area of Island (Sink returns the count)
+- [x] 200 Number of Islands (DFS and BFS, iterative sink) - covered Dec 28
+- [x] 207 Course Schedule (Kahn) - covered Dec 28
+- [x] 210 Course Schedule II (record at dequeue) - covered Dec 28
+- [x] 1462 Course Schedule IV (reachability, edge a -> b) - covered Dec 28
+- [x] 695 Max Area of Island (sink returns the count) - covered Dec 28
 
 ## Heaps and intervals
 - [ ] 56 Merge Intervals
@@ -46,7 +47,7 @@ Status: [ ] to do, [x] solved with tests, [r] redo.
 - [ ] 218 The Skyline Problem
 
 ## Backtracking and strings
-- [ ] 78 Subsets (take/skip + undo, save a copy)
+- [x] 78 Subsets (take/skip + undo, save a copy) - covered Dec 28
 - [ ] 90 Subsets II (sort, skip copies after skipping a value)
 - [ ] 46 Permutations
 - [ ] 79 Word Search
@@ -57,8 +58,8 @@ Status: [ ] to do, [x] solved with tests, [r] redo.
 - [x] 146 LRU Cache, basic version (redo from memory)
 - [x] Thread-safe generic LRU cache + TTL (redo from memory, explain lock vs RW lock)
 - [x] 460 LFU Cache (redo from memory: freq buckets + minFreq)
-- [ ] Sliding window rate limiter per user (redo from memory; explain fixed vs sliding vs token bucket)
+- [x] Sliding window rate limiter per user (explain fixed vs sliding vs token bucket) - covered Dec 30
 - [ ] Rate limiter (token bucket) variant
-- [ ] 359 Logger Rate Limiter (next-allowed time per message)
-- [ ] 362 Design Hit Counter (queue, then 300-bucket circular array)
+- [x] 359 Logger Rate Limiter (next-allowed time per message) - covered Dec 30
+- [x] 362 Design Hit Counter (queue, then 300-bucket circular array) - covered Dec 30
 - [x] Per-key ordered executor: chaining, global semaphore, retries, backpressure (redo from memory Dec 28, timed 45 min)
