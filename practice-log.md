@@ -45,7 +45,7 @@ When you redo an item cleanly, change [x] to [r]. Anything left as [x] is a revi
 - [x] 56 Merge Intervals (sort by start, hold current, end = max, add last current after loop) - covered Dec 31
 - [ ] 253 Meeting Rooms II
 - [x] 215 Kth Largest Element in an Array (min-heap of size k, top is the answer; sort alternative) - covered Dec 31
-- [ ] 239 Sliding Window Maximum (not started)
+- [x] 239 Sliding Window Maximum (monotonic deque of indices; expire front, pop smaller from back) - covered Dec 31
 - [ ] 23 Merge k Sorted Lists (not started)
 - [ ] 218 The Skyline Problem
 

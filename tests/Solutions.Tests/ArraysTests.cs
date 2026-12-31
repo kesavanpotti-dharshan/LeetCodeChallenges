@@ -273,3 +273,38 @@ public class KthLargestTests
         Assert.Equal(new[] { 3, 2, 1, 5, 6, 4 }, nums);
     }
 }
+
+public class SlidingWindowMaximumTests
+{
+    [Theory]
+    [InlineData(new[] { 1, 3, -1, -3, 5, 3, 6, 7 }, 3, new[] { 3, 3, 5, 5, 6, 7 })]
+    [InlineData(new[] { 1 }, 1, new[] { 1 })]
+    [InlineData(new[] { 5, 3, 1, 2, 4 }, 3, new[] { 5, 3, 4 })]
+    [InlineData(new[] { 1, -1 }, 1, new[] { 1, -1 })]
+    [InlineData(new[] { 9, 11 }, 2, new[] { 11 })]
+    [InlineData(new[] { 4, 3, 2, 1 }, 2, new[] { 4, 3, 2 })]
+    [InlineData(new[] { 1, 2, 3, 4 }, 2, new[] { 2, 3, 4 })]
+    [InlineData(new[] { 3, 3, 3, 3 }, 2, new[] { 3, 3, 3 })]
+    [InlineData(new[] { 7, 2, 4 }, 3, new[] { 7 })]
+    public void DequeAndBruteForceMatchExpected(int[] nums, int k, int[] expected)
+    {
+        Assert.Equal(expected, SlidingWindowMaximumSolution.MaxSlidingWindow(nums, k));
+        Assert.Equal(expected, SlidingWindowMaximumSolution.MaxSlidingWindowBruteForce(nums, k));
+    }
+
+    [Fact]
+    public void AgreesWithBruteForceOnRandomInput()
+    {
+        var random = new Random(239);
+        for (int round = 0; round < 200; round++)
+        {
+            int n = random.Next(1, 40);
+            int k = random.Next(1, n + 1);
+            var nums = Enumerable.Range(0, n).Select(_ => random.Next(-20, 20)).ToArray();
+
+            Assert.Equal(
+                SlidingWindowMaximumSolution.MaxSlidingWindowBruteForce(nums, k),
+                SlidingWindowMaximumSolution.MaxSlidingWindow(nums, k));
+        }
+    }
+}
