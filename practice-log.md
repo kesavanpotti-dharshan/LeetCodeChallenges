@@ -62,7 +62,7 @@ When you redo an item cleanly, change [x] to [r]. Anything left as [x] is a revi
 - [x] Thread-safe generic LRU cache + TTL (redo from memory, explain lock vs RW lock)
 - [x] 460 LFU Cache (redo from memory: freq buckets + minFreq)
 - [x] Sliding window rate limiter per user (explain fixed vs sliding vs token bucket) - covered Dec 30
-- [ ] Rate limiter (token bucket) variant
+- [x] Rate limiter (token bucket) variant (lazy refill, double tokens, update lastRefill on every call) - covered Dec 31
 - [x] 359 Logger Rate Limiter (next-allowed time per message) - covered Dec 30
 - [x] 362 Design Hit Counter (queue, then 300-bucket circular array) - covered Dec 30
 - [x] In-memory key-value store with TTL (absolute ExpiresAt, lazy expiry on read plus sweep, one lock, injected clock) - covered Dec 31
