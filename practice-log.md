@@ -65,4 +65,5 @@ When you redo an item cleanly, change [x] to [r]. Anything left as [x] is a revi
 - [ ] Rate limiter (token bucket) variant
 - [x] 359 Logger Rate Limiter (next-allowed time per message) - covered Dec 30
 - [x] 362 Design Hit Counter (queue, then 300-bucket circular array) - covered Dec 30
+- [x] In-memory key-value store with TTL (absolute ExpiresAt, lazy expiry on read plus sweep, one lock, injected clock) - covered Dec 31
 - [x] Per-key ordered executor: chaining, global semaphore, retries, backpressure (redo from memory Dec 28, timed 45 min)
