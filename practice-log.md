@@ -57,6 +57,14 @@ When you redo an item cleanly, change [x] to [r]. Anything left as [x] is a revi
 - [ ] 273 Integer to English Words
 - [ ] 10 Regular Expression Matching
 
+## Microsoft list picks (added Jan 1, one per sitting, spaced out)
+- [ ] 20 Valid Parentheses (stack)
+- [ ] 11 Container With Most Water (two pointers)
+- [ ] 234 Palindrome Linked List (middle, reverse, compare)
+- [ ] 31 Next Permutation
+- [ ] 7 Reverse Integer (overflow safety)
+- [ ] Second tier, later: 169 Majority Element, 48 Rotate Image, 707 Design Linked List, 720 Longest Word in Dictionary
+
 ## Design (LLD, write in C#)
 - [x] 146 LRU Cache, basic version (redo from memory)
 - [x] Thread-safe generic LRU cache + TTL (redo from memory, explain lock vs RW lock)
