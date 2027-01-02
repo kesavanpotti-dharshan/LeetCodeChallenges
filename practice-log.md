@@ -59,7 +59,7 @@ When you redo an item cleanly, change [x] to [r]. Anything left as [x] is a revi
 
 ## Microsoft list picks (added Jan 1, one per sitting, spaced out)
 - [x] 20 Valid Parentheses (stack: push openers, pop and match on closers, empty at the end) - covered Jan 1
-- [ ] 11 Container With Most Water (two pointers)
+- [x] 11 Container With Most Water (two pointers from the ends, always move the shorter line) - covered Jan 1
 - [ ] 234 Palindrome Linked List (middle, reverse, compare)
 - [ ] 31 Next Permutation
 - [ ] 7 Reverse Integer (overflow safety)
