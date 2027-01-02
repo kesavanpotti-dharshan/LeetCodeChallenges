@@ -58,7 +58,7 @@ When you redo an item cleanly, change [x] to [r]. Anything left as [x] is a revi
 - [ ] 10 Regular Expression Matching
 
 ## Microsoft list picks (added Jan 1, one per sitting, spaced out)
-- [ ] 20 Valid Parentheses (stack)
+- [x] 20 Valid Parentheses (stack: push openers, pop and match on closers, empty at the end) - covered Jan 1
 - [ ] 11 Container With Most Water (two pointers)
 - [ ] 234 Palindrome Linked List (middle, reverse, compare)
 - [ ] 31 Next Permutation
