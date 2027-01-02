@@ -60,7 +60,7 @@ When you redo an item cleanly, change [x] to [r]. Anything left as [x] is a revi
 ## Microsoft list picks (added Jan 1, one per sitting, spaced out)
 - [x] 20 Valid Parentheses (stack: push openers, pop and match on closers, empty at the end) - covered Jan 1
 - [x] 11 Container With Most Water (two pointers from the ends, always move the shorter line) - covered Jan 1
-- [ ] 234 Palindrome Linked List (middle, reverse, compare)
+- [x] 234 Palindrome Linked List (slow and fast to the middle, reverse second half, compare, restore) - covered Jan 1
 - [ ] 31 Next Permutation
 - [ ] 7 Reverse Integer (overflow safety)
 - [ ] Second tier, later: 169 Majority Element, 48 Rotate Image, 707 Design Linked List, 720 Longest Word in Dictionary
